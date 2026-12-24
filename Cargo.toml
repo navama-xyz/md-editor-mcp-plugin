@@ -14,10 +14,7 @@ crate-type = ["cdylib"]
 [dependencies]
 # From github.com/navama-xyz/shared-libs-rust by its version tag, at that exact
 # version (md-editor RD v0.10 NFR-13, D-080). egui-mcp re-exports egui-plugin.
-# TEMPORARY until shared-libs-rust's phase20b-egui-mcp branch is merged and
-# tagged egui-mcp-v0.1.0: the local checkout. Then this becomes
-#   egui-mcp = { git = "https://github.com/navama-xyz/shared-libs-rust.git", tag = "egui-mcp-v0.1.0", version = "=0.1.0" }
-egui-mcp = { path = "../shared-libs-rust/egui-mcp", version = "=0.1.0" }
+egui-mcp = { git = "https://github.com/navama-xyz/shared-libs-rust.git", tag = "egui-mcp-v0.1.0", version = "=0.1.0" }
 
 [profile.release]
 strip = true

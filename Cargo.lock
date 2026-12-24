@@ -11,6 +11,7 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 [[package]]
 name = "egui-mcp"
 version = "0.1.0"
+source = "git+https://github.com/navama-xyz/shared-libs-rust.git?tag=egui-mcp-v0.1.0#e29c83b52ba69a591d4c6bb8f983df7c6ed7b381"
 dependencies = [
  "egui-plugin",
  "serde_json",
@@ -19,6 +20,7 @@ dependencies = [
 [[package]]
 name = "egui-plugin"
 version = "0.1.0"
+source = "git+https://github.com/navama-xyz/shared-libs-rust.git?tag=egui-mcp-v0.1.0#e29c83b52ba69a591d4c6bb8f983df7c6ed7b381"
 dependencies = [
  "libloading",
  "serde_json",
