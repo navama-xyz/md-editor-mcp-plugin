@@ -1,0 +1,42 @@
+# Release: pushing a version tag such as v0.1.0 builds
+# md-editor-mcp-plugin-0.1.0-linux-x86_64.so in md-editor's RHEL 9 build
+# container and creates a draft GitHub Release with it and its SHA-256
+# checksum (md-editor RD v0.9 NFR-12, D-079). The owner checks the draft and
+# publishes it.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  plugin:
+    name: Build the .so and draft the release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the .so
+        run: scripts/build.sh "$GITHUB_REF_NAME"
+        env:
+          CONTAINER_ENGINE: docker
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          section() { awk -v name="$1" 'index($0, "## [" name "]") == 1 { f = 1; next } f && /^## \[/ { exit } f { print }' CHANGELOG.md; }
+          notes=$(section "$version")
+          [ -n "$(printf '%s' "$notes" | tr -d '[:space:]')" ] || notes=$(section "Unreleased")
+          printf '%s\n' "$notes" > release-notes.md
+
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.so dist/SHA256SUMS \
+            --draft \
+            --title "md-editor MCP plugin ${GITHUB_REF_NAME#v}" \
+            --notes-file release-notes.md
