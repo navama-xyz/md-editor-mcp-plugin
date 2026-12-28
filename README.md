@@ -65,7 +65,7 @@ uses shared-libs-rust's libraries by their version tags, at exact versions
 
 ```sh
 cargo build --release                 # target/release/libmd_editor_mcp_plugin.so
-scripts/build.sh v0.1.0               # dist/md-editor-mcp-plugin-0.1.0-linux-x86_64.so, in the RHEL 9 container
+scripts/build.sh v0.1.1               # dist/md-editor-mcp-plugin-0.1.1-linux-x86_64.so, in the RHEL 9 container
 ```
 
 Pushing a tag `v<version>` (matching `Cargo.toml`'s version) builds the `.so`
