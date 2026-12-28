@@ -7,6 +7,20 @@ is its own, independent of md-editor's.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-28
+
+### Fixed
+
+- `press_key` accepts the digit key names `Num0`-`Num9`, which it documented
+  but md-editor refused (`unknown key Num1`). Its description now names the
+  digit keys `0`-`9`.
+
+### Changed
+
+- Built from egui-mcp 0.1.1 (shared-libs-rust).
+
+## [0.1.0] - 2026-12-24
+
 ### Added
 
 - The MCP server plugin for md-editor: `md-editor --mcp` serves the Model

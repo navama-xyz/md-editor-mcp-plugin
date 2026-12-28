@@ -1,6 +1,6 @@
 [package]
 name = "md-editor-mcp-plugin"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "The MCP server plugin for md-editor: lets AI agents drive md-editor (md-editor --mcp)"
 license = "MIT"
@@ -14,7 +14,7 @@ crate-type = ["cdylib"]
 [dependencies]
 # From github.com/navama-xyz/shared-libs-rust by its version tag, at that exact
 # version (md-editor RD v0.10 NFR-13, D-080). egui-mcp re-exports egui-plugin.
-egui-mcp = { git = "https://github.com/navama-xyz/shared-libs-rust.git", tag = "egui-mcp-v0.1.0", version = "=0.1.0" }
+egui-mcp = { git = "https://github.com/navama-xyz/shared-libs-rust.git", tag = "egui-mcp-v0.1.1", version = "=0.1.1" }
 
 [profile.release]
 strip = true
